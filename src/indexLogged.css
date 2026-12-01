@@ -1600,3 +1600,65 @@ h2 { color: #333; margin-top: 20px; margin-bottom: 30px; padding-left: 15px; fon
     display: flex;
     flex-direction: column;
 }
+
+/* Comunidades: pestañas del muro y del chat */
+.community-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 16px 0;
+    border-bottom: 1px solid #d9d9d9;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.community-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.community-tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #555;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+}
+
+.community-tab:hover {
+    color: #000;
+}
+
+.community-tab--active {
+    color: #203C8F;
+    border-bottom-color: #203C8F;
+    font-weight: 700;
+}
+
+.dark .community-tabs {
+    border-bottom-color: #333;
+}
+
+.dark .community-tab {
+    color: #bdbdbd;
+}
+
+.dark .community-tab:hover {
+    color: #fff;
+}
+
+.dark .community-tab--active {
+    color: #87A6F5;
+    border-bottom-color: #87A6F5;
+}
+
+@media (max-width: 480px) {
+    .community-tab {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}

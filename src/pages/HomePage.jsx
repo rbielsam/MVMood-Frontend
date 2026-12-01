@@ -12,6 +12,8 @@ import Post from '../components/Post';
 import { useLikes } from '../hooks/useLikes';
 import { useComments } from "../hooks/useComments";
 import HeaderLogged from "../components/HeaderLogged";
+import CommunityTabs from "../components/CommunityTabs";
+import { ComunidadContext } from "../contexts/comunidad.context";
 
 
 export default function HomePage() {
@@ -20,6 +22,7 @@ export default function HomePage() {
     const language = lang.HomePage;
 
     const {user, error} = useContext(UserContext);
+    const {comunidadActiva} = useContext(ComunidadContext);
     const [showCreatePost, setShowCreatePost] = useState(false);
     const [postFeedback, setPostFeedback] = useState("");
     const {getPosts, publicaciones, update, del, error: postsError, message: postsMessage} = usePosts();
@@ -28,8 +31,10 @@ export default function HomePage() {
 
 
     useEffect(() => {
-        getPosts();
-    }, []);
+        if (comunidadActiva) {
+            getPosts(comunidadActiva);
+        }
+    }, [comunidadActiva]);
 
     useEffect(() => {
         if (showCreatePost && publicaciones?.data) {
@@ -37,9 +42,13 @@ export default function HomePage() {
         }
     }, [publicaciones]);
 
+    const recargarMuro = () => {
+        getPosts(comunidadActiva);
+    }
+
     const onCreated = () => {
         setPostFeedback(lang.errorPosts.okCreatePost);
-        getPosts();
+        getPosts(comunidadActiva);
         setShowCreatePost(false);
     }
 
@@ -50,6 +59,8 @@ export default function HomePage() {
 
     return (
         <>
+            <CommunityTabs />
+
             {postsMessage && <p className="message">{postsMessage}</p>}
             {postsError && <p className="error">{postsError}</p>}
             {postFeedback && <p className="message">{postFeedback}</p>}
@@ -69,12 +80,12 @@ export default function HomePage() {
 
             {!publicaciones?.data || publicaciones.data.length === 0 ? (
                 <div className="post">
-                    <p>{language.no_posts}</p>
+                    <p>{comunidadActiva ? language.no_posts_comunidad : language.no_posts}</p>
                 </div>
             ) : (
                 publicaciones.data.map((p) => (
                     <div className="post" key={p.id}>
-                        <Post post={p} update={update} del={del} updated={getPosts} deleted={getPosts} like={like} getComments={getComments} createComment={createComment} deleteComment={deleteComment} />
+                        <Post post={p} update={update} del={del} updated={recargarMuro} deleted={recargarMuro} like={like} getComments={getComments} createComment={createComment} deleteComment={deleteComment} />
                     </div>
                 ))
             )}

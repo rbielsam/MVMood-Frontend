@@ -472,3 +472,26 @@
         height: 44px;
     }
 }
+
+.users-list-empty {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.dark .users-list-empty {
+    color: #bdbdbd;
+}
+
+/* Pestañas de comunidad dentro del chat (el main no tiene padding) */
+.main--chat > .community-tabs {
+    flex: 0 0 auto;
+    padding: 10px 16px 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .main--chat > .community-tabs {
+        padding: 8px 12px 0;
+    }
+}

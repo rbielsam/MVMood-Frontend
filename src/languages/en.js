@@ -55,9 +55,16 @@ const en = {
 
     HomePage: {
         no_posts: 'No posts yet.',
+        no_posts_comunidad: 'No posts in this community yet.',
         create_post: "Create Post",
         cancel: "cancel",
         adminCannotPost: "Administrators cannot create posts."
+    },
+
+    Comunidades: {
+        title: "Communities",
+        instituto: "Institute",
+        daw: "Alumni"
     },
 
     CreatePostForm: {
@@ -130,7 +137,8 @@ const en = {
     },
 
     ChatUserList: {
-        users: "Users"
+        users: "Users",
+        no_users: "No users in this community."
     },
 
     LanguageMenu: {
@@ -194,7 +202,8 @@ const en = {
         ignoredMessage: "Message ignored, already exist in the list",
         renderedChat: "Rendered chat",
         errorConversacionesChat: "Unexpeted server response: ",
-        errorReceivedListUsers: "Error receiving user list: "
+        errorReceivedListUsers: "Error receiving user list: ",
+        errorNoComunidad: "You cannot start a conversation with someone from another community."
     }
 };
 

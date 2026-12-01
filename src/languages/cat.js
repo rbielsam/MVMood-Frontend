@@ -55,9 +55,16 @@ const cat = {
 
     HomePage: {
         no_posts: 'No hi ha publicacions encara. Sigues el primer en publicar!',
+        no_posts_comunidad: 'Encara no hi ha publicacions en aquesta comunitat.',
         create_post: "Nova publicació",
         cancel: "Cancel·lar",
         adminCannotPost: "Els administradors no poden crear publicacions."
+    },
+
+    Comunidades: {
+        title: "Comunitats",
+        instituto: "Institut",
+        daw: "Antics alumnes"
     },
 
     CreatePostForm: {
@@ -129,7 +136,8 @@ const cat = {
     },
 
     ChatUserList: {
-        users: "Usuaris"
+        users: "Usuaris",
+        no_users: "No hi ha usuaris en aquesta comunitat."
     },
 
     LanguageMenu: {
@@ -193,7 +201,8 @@ const cat = {
         ignoredMessage: "Missatge ignorat, ya existeix a la llista",
         renderedChat: "Chat actualitza´t",
         errorConversacionesChat: "Resposta inesperada del servidor: ",
-        errorReceivedListUsers: "Error al rebre la llista d'usuaris: "
+        errorReceivedListUsers: "Error al rebre la llista d'usuaris: ",
+        errorNoComunidad: "No pots iniciar una conversa amb algú d'una altra comunitat."
     }
 };
 

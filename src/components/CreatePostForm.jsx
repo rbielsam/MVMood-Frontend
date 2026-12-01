@@ -1,6 +1,7 @@
 import '../indexLogged.css';
 import { useState, useContext } from 'react';
 import { LanguageContext } from '../contexts/language.context';
+import { ComunidadContext } from '../contexts/comunidad.context';
 import Button from '../components/Button';
 import { usePosts } from '../hooks/usePosts';
 import AttachIcon from './AttachIcon';
@@ -10,6 +11,7 @@ export default function CreatePostForm({ onCreated }) {
 
     const {lang} = useContext(LanguageContext);
     const language = lang.CreatePostForm;
+    const {comunidadActiva} = useContext(ComunidadContext);
     const {create, error} = usePosts();
 
     const [contenido, setContenido] = useState("");
@@ -24,6 +26,8 @@ export default function CreatePostForm({ onCreated }) {
 
         const formData = new FormData();
         formData.append("contenido", contenido);
+
+        if (comunidadActiva) formData.append("comunidad", comunidadActiva);
 
         if (imagen) formData.append("imagen", imagen);
 

@@ -1,5 +1,6 @@
 import { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "../contexts/language.context";
+import { ComunidadContext } from "../contexts/comunidad.context";
 
 
 export default function ChatUserList ({ onSelectUser }) {
@@ -10,13 +11,19 @@ export default function ChatUserList ({ onSelectUser }) {
     const language = lang.ChatUserList;
     const errorLanguage = lang.errorChat;
 
+    const { comunidadActiva } = useContext(ComunidadContext);
+
     const [users, setUsers] = useState([]);
 
     useEffect(() => {
         const getUserList = async () => {
             try {
 
-                const response  = await fetch(`${API_URL}/api/users`, {
+                const url = comunidadActiva
+                    ? `${API_URL}/api/users?comunidad=${encodeURIComponent(comunidadActiva)}`
+                    : `${API_URL}/api/users`;
+
+                const response  = await fetch(url, {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem("token")}`,
                         "Accept": "application/json"
@@ -40,7 +47,7 @@ export default function ChatUserList ({ onSelectUser }) {
         }
 
         getUserList();
-    }, [API_URL, errorLanguage.errorReceivedListUsers, errorLanguage.errorServerConnectionChat]);
+    }, [API_URL, comunidadActiva, errorLanguage.errorReceivedListUsers, errorLanguage.errorServerConnectionChat]);
 
     const listUsers = () => {
         return users.map(user => (
@@ -53,9 +60,13 @@ export default function ChatUserList ({ onSelectUser }) {
     return (
         <div className="users-list">
             <h3>{language.users}</h3>
-            <ul className="users-list-items">
-                {listUsers()}
-            </ul>
+            {users.length === 0 ? (
+                <p className="users-list-empty">{language.no_users}</p>
+            ) : (
+                <ul className="users-list-items">
+                    {listUsers()}
+                </ul>
+            )}
         </div>
     );
 

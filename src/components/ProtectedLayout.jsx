@@ -4,6 +4,7 @@ import HeaderLogged from './HeaderLogged';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
 import { ChatNotificationsProvider } from '../contexts/chatNotifications.context';
+import { ComunidadProvider } from '../contexts/comunidad.context';
 import '../indexLogged.css';
 
 export default function ProtectedLayout() {
@@ -29,15 +30,17 @@ export default function ProtectedLayout() {
 
     return (
         <ChatNotificationsProvider>
-            <HeaderLogged onToggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />
-            {sidebarOpen && <div className="sidebar-backdrop" onClick={closeSidebar} aria-hidden="true" />}
-            <div className={`container${isChat ? ' container--chat' : ''}`}>
-                <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
-                <div className={`main${isChat ? ' main--chat' : ''}`}>
-                    <Outlet />
+            <ComunidadProvider>
+                <HeaderLogged onToggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />
+                {sidebarOpen && <div className="sidebar-backdrop" onClick={closeSidebar} aria-hidden="true" />}
+                <div className={`container${isChat ? ' container--chat' : ''}`}>
+                    <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
+                    <div className={`main${isChat ? ' main--chat' : ''}`}>
+                        <Outlet />
+                    </div>
                 </div>
-            </div>
-            <Footer />
+                <Footer />
+            </ComunidadProvider>
         </ChatNotificationsProvider>
     );
 }

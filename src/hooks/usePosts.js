@@ -25,11 +25,15 @@ export function usePosts() {
 
 
     // Función para obtener los POSTS
-    const getPosts = async () => {
+    const getPosts = async (comunidad) => {
         limpiarFeedback();
 
+        const url = comunidad
+            ? `${API_URL}/api/home?comunidad=${encodeURIComponent(comunidad)}`
+            : `${API_URL}/api/home`;
+
         try {
-            const response = await fetch(`${API_URL}/api/home`, {
+            const response = await fetch(url, {
                 method: "GET",
                 headers: {
                     "Authorization": `Bearer ${token}`,

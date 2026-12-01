@@ -14,6 +14,7 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
 
     const [mensajes, setMensajes] = useState([]);
     const [nuevoMensaje, setNuevoMensaje] = useState("");
+    const [errorEnvio, setErrorEnvio] = useState("");
     const [cargando, setCargando] = useState(Boolean(selectedChat?.id));
     const scrollRef = useRef(null);
 
@@ -82,6 +83,7 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
 
         const texto = nuevoMensaje;
         setNuevoMensaje("");
+        setErrorEnvio("");
 
         try {
             const response = await fetch(`${API_URL}/api/chats/enviar`, {
@@ -100,6 +102,9 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
 
             if (!response.ok) {
                 setNuevoMensaje(texto);
+                setErrorEnvio(response.status === 403
+                    ? errorLanguage.errorNoComunidad
+                    : data.message ?? errorLanguage.errorReturnChat);
                 console.error(`${errorLanguage.errorReturnChat} ${data.message ?? response.status}`);
                 return;
             }
@@ -160,6 +165,8 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
                 />
                 <button type="submit" disabled={cargando}>{language.send}</button>
             </form>
+
+            {errorEnvio && <p className="error">{errorEnvio}</p>}
 
         </div>
     );

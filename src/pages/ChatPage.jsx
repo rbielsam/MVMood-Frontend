@@ -6,6 +6,7 @@ import '../indexChat.css';
 import ChatConversaciones from '../components/ChatConversaciones.jsx';
 import Chat from '../components/Chat.jsx';
 import ChatUserList from '../components/ChatUserList';
+import CommunityTabs from '../components/CommunityTabs';
 
 
 export default function ChatPage() {
@@ -66,6 +67,8 @@ export default function ChatPage() {
     return (
         <>
             {error && <p className="error">{error}</p>}
+
+            <CommunityTabs />
 
             <div className={`chat-page${chatSeleccionado ? ' chat-page--open' : ''}`}>
                 <div className="chat-left-column">

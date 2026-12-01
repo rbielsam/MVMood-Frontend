@@ -55,9 +55,16 @@ const es = {
 
     HomePage: {
         no_posts: 'No hay publicaciones todavía. ¡Sé el primero en publicar!',
+        no_posts_comunidad: 'No hay publicaciones en esta comunidad todavía.',
         create_post: "Nueva publicación",
         cancel: "Cancelar",
         adminCannotPost: "Los administradores no pueden crear publicaciones."
+    },
+
+    Comunidades: {
+        title: "Comunidades",
+        instituto: "Instituto",
+        daw: "Antiguos alumnos"
     },
 
     CreatePostForm: {
@@ -129,7 +136,8 @@ const es = {
     },
 
     ChatUserList: {
-        users: "Usuarios"
+        users: "Usuarios",
+        no_users: "No hay usuarios en esta comunidad."
     },
 
     LanguageMenu: {
@@ -193,7 +201,8 @@ const es = {
         ignoredMessage: "Mensaje ignorado, ya existe en la lista",
         renderedChat: "Chat renderizado",
         errorConversacionesChat: "Respuesta inesperada del servidor: ",
-        errorReceivedListUsers: "Error al recibir la lista de usuarios: "
+        errorReceivedListUsers: "Error al recibir la lista de usuarios: ",
+        errorNoComunidad: "No puedes iniciar una conversación con alguien de otra comunidad."
     }
 };
 
