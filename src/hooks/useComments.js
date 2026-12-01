@@ -74,10 +74,45 @@ export function useComments () {
             return data;
 
         } catch (err) {
-            console.error(`${language.errorServerConnetionComments} ${err.message}`);
-            setError(`${language.errorServerConnetionComments} ${err.message}`);
+            console.error(`${language.errorServerConnectionComments} ${err.message}`);
+            setError(`${language.errorServerConnectionComments} ${err.message}`);
         }
     }
 
-    return { getComments, createComment };
+
+    // Función para eliminar comentario de un POST
+    const deleteComment = async (uuid) => {
+        setError("");
+
+        try {
+            const response = await fetch(`${API_URL}/api/comentarios/${uuid}`, {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorResponse = data.message;
+                console.error(`${language.errorDeletingComment} ${errorResponse}`);
+                setError(`${language.errorDeletingComment} ${errorResponse}`);
+
+                return { error: errorResponse };
+            }
+
+            console.log(`${language.okDeleteComment}`);
+            return data;
+        } catch (err) {
+            console.error(`${language.errorServerConnectionComments} ${err.message}`);
+            setError(`${language.errorServerConnectionComments} ${err.message}`);
+            return { error: err.message };
+        }
+
+    }
+
+    return { getComments, createComment, deleteComment };
 }

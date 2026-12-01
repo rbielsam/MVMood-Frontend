@@ -24,7 +24,7 @@ export default function HomePage() {
     const [postFeedback, setPostFeedback] = useState("");
     const {getPosts, publicaciones, update, del, error: postsError, message: postsMessage} = usePosts();
     const {like} = useLikes();
-    const {getComments, createComment} = useComments();
+    const {getComments, createComment, deleteComment} = useComments();
 
 
     useEffect(() => {
@@ -74,7 +74,7 @@ export default function HomePage() {
             ) : (
                 publicaciones.data.map((p) => (
                     <div className="post" key={p.id}>
-                        <Post post={p} update={update} del={del} updated={getPosts} deleted={getPosts} like={like} getComments={getComments} createComment={createComment} />
+                        <Post post={p} update={update} del={del} updated={getPosts} deleted={getPosts} like={like} getComments={getComments} createComment={createComment} deleteComment={deleteComment} />
                     </div>
                 ))
             )}

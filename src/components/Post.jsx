@@ -9,7 +9,7 @@ import AttachIcon from './AttachIcon';
 import { Link } from "react-router-dom";
 
 
-export default function Post({ post, updated, deleted, del, update, publicaciones, like, getComments, createComment }) {
+export default function Post({ post, updated, deleted, del, update, publicaciones, like, getComments, createComment, deleteComment }) {
     
     const API_URL = import.meta.env.VITE_API_URL;
     const {translations, lang, setLang} = useContext(LanguageContext);
@@ -72,11 +72,6 @@ export default function Post({ post, updated, deleted, del, update, publicacione
 
 
     // Lógica para comentarios
-    const handleComment = (id) => {
-        setShowComments(!showComments);
-    };
-
-
     const showCommentsMenu = () => {
         setShowComments((prev) => {
             const next = !prev;
@@ -108,6 +103,27 @@ export default function Post({ post, updated, deleted, del, update, publicacione
             updated();
         }
     }
+
+    const handleDeleteComment = async (uuid) => {
+        if (!confirm(language.sure_delete_comment)) {
+            return;
+        }
+
+        const response = await deleteComment(uuid);
+
+        if (response?.error) {
+            return;
+        }
+
+        const updateListComments = await getComments(post.id);
+
+        if (updateListComments) {
+            setCommentList(updateListComments);
+        }
+
+        updated();
+    }
+
 
     const handleChangeImagen = (e) => {
         const imagen = e.target.files[0];
@@ -175,19 +191,21 @@ export default function Post({ post, updated, deleted, del, update, publicacione
             {showComments && (
                 <div className="comment-section">
 
-                    <form onSubmit={handleComments}>
+                    {user?.rol !== 'admin' && (
+                        <form onSubmit={handleComments}>
 
-                        <textarea placeholder={language.type_message}
-                            rows={2}
-                            value={contenido}
-                            onChange={(e) => setContenido(e.target.value)}>
-                        </textarea>
+                            <textarea placeholder={language.type_message}
+                                rows={2}
+                                value={contenido}
+                                onChange={(e) => setContenido(e.target.value)}>
+                            </textarea>
 
-                        <Button>{language.comment}</Button>
-                        <Button className="buttonCancel" onClick={() => setShowComments(false)}>{language.cancel}</Button>
+                            <Button>{language.comment}</Button>
+                            <Button className="buttonCancel" onClick={() => setShowComments(false)}>{language.cancel}</Button>
 
-                        {/*<button type="submit">{language.comment}</button>*/}
-                    </form>
+                            {/*<button type="submit">{language.comment}</button>*/}
+                        </form>
+                    )}
 
                     <div className='comment-list'>
                         {commentList.length === 0 ? (
@@ -201,6 +219,15 @@ export default function Post({ post, updated, deleted, del, update, publicacione
                                             className={styles.postProfileImg} />
                                         </Link>
                                         <p>{comment.user?.nickname}</p>
+                                        {(user?.rol === 'admin' || String(comment.user_id) === String(user?.id)) && (
+                                            <button
+                                                type="button"
+                                                className="comment-delete"
+                                                onClick={() => handleDeleteComment(comment.uuid)}
+                                            >
+                                                {language.delete}
+                                            </button>
+                                        )}
                                     </div>
                                     <p>{comment.contenido}</p>
                                 </div>

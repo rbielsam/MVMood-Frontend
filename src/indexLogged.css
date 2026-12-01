@@ -970,8 +970,27 @@ h2 { color: #333; margin-top: 20px; margin-bottom: 30px; padding-left: 15px; fon
 
 .comment-nickname {
     display: flex;
+    align-items: center;
     font-weight: bold;
     gap: 10px;
+}
+
+.comment-delete {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 4px 6px;
+}
+
+.comment-delete:hover {
+    text-decoration: underline;
+}
+
+.dark .comment-delete {
+    color: #ff8a80;
 }
 
 .dark .comment-nickname {

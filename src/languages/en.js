@@ -76,8 +76,9 @@ const en = {
         comments: 'comments',
         save: "save",
         cancel: "cancel",
-        delete: 'Eliminar',
-        sure_delete_post: "Are you sure you want to delete this post?"
+        delete: 'Delete',
+        sure_delete_post: "Are you sure you want to delete this post?",
+        sure_delete_comment: "Are you sure you want to delete this comment?"
     },
 
     NotificationsPage: {
@@ -177,10 +178,12 @@ const en = {
     },
 
     errorComments: {
-        errorServerConnetionComments: "Error conecting to the server: ",
+        errorServerConnectionComments: "Error conecting to the server: ",
         errorLoadingComments: "Error loading comments: ",
         okCreateComment: "Comment created successfully",
-        errorCreatingComment: "Error creating comment: "
+        errorCreatingComment: "Error creating comment: ",
+        okDeleteComment: "Comment deleted successfully",
+        errorDeletingComment: "Error deleting the comment: "
     },
 
     errorChat: {

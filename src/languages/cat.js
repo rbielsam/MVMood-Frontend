@@ -78,6 +78,7 @@ const cat = {
         cancel: "Cancel·lar",
         delete: 'Eliminar',
         sure_delete_post: "¿Segur que vols eliminar aquesta publicació?",
+        sure_delete_comment: "Segur que vols eliminar aquest comentari?",
     },
 
     NotificationsPage: {
@@ -176,10 +177,12 @@ const cat = {
     },
 
     errorComments: {
-        errorServerConnetionComments: "Error a la petici al servidor: ",
+        errorServerConnectionComments: "Error a la petici al servidor: ",
         errorLoadingComments: "Error caregant les comentaris: ",
         okCreateComment: "Comentari creat correctament",
-        errorCreatingComment: "Error creant el comentari: "
+        errorCreatingComment: "Error creant el comentari: ",
+        okDeleteComment: "Comentari eliminat correctament",
+        errorDeletingComment: "Error eliminant el comentari: "
     },
 
     errorChat: {

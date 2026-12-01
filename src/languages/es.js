@@ -78,6 +78,7 @@ const es = {
         cancel: "Cancelar",
         delete: 'Eliminar',
         sure_delete_post: "¿Seguro que quieres eliminar esta publicación?",
+        sure_delete_comment: "¿Seguro que quieres eliminar este comentario?",
     },
 
     NotificationsPage: {
@@ -176,10 +177,12 @@ const es = {
     },
 
     errorComments: {
-        errorServerConnetionComments: "Error en la petición al servidor: ",
+        errorServerConnectionComments: "Error en la petición al servidor: ",
         errorLoadingComments: "Error cargando los comentarios: ",
         okCreateComment: "Comentario creado correctamente",
-        errorCreatingComment: "Error creando el comentario: "
+        errorCreatingComment: "Error creando el comentario: ",
+        okDeleteComment: "Comentario eliminado correctamente",
+        errorDeletingComment: "Error eliminando el comentario: "
     },
 
     errorChat: {
