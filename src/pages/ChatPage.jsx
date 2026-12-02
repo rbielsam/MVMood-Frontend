@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { UserContext } from '../contexts/user.context.jsx';
 import { LanguageContext } from '../contexts/language.context.jsx';
 import { ChatNotificationsContext } from '../contexts/chatNotifications.context.jsx';
+import { puedeEscribir } from '../utils/permisos';
 import '../indexChat.css';
 import ChatConversaciones from '../components/ChatConversaciones.jsx';
 import Chat from '../components/Chat.jsx';
@@ -72,7 +73,7 @@ export default function ChatPage() {
 
             <div className={`chat-page${chatSeleccionado ? ' chat-page--open' : ''}`}>
                 <div className="chat-left-column">
-                    {currentUser?.rol !== 'demo' && (
+                    {puedeEscribir(currentUser) && (
                         <div className="chat-left-users">
                             <ChatUserList
                                 onSelectUser={startChatWithUser}

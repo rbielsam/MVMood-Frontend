@@ -295,13 +295,26 @@ function UserProviderWrapper(props) {
 
             const data = await response.json();
 
+            if (response.status === 401) {
+                localStorage.removeItem("token");
+                localStorage.removeItem("nickname");
+                setToken("");
+                setUser({
+                    id: null,
+                    email: "",
+                    password: "",
+                    repeatPassword: "",
+                    nickname: ""
+                });
+                window.location.replace("/");
+                return;
+            }
+
             if (!response.ok) {
-                const errorResponse = data.message
+                const errorResponse = data.message;
                 console.error(`${language.errorServerGetDataUserLogged} ${errorResponse}`);
                 setError("errorServerGetDataUserLogged");
                 setErrorBackend(`${errorResponse}`);
-                //throw new Error("Error al recibir datos de usuario: ", errorResponse.message);
-
                 return;
             }
 
@@ -416,6 +429,42 @@ function UserProviderWrapper(props) {
     }
 
 
+    // Función asíncrona para entrar en la cuenta de demostración sin contraseña
+    const loginDemo = async () => {
+
+        try {
+            const response = await fetch(`${API_URL}/api/demo/login`, {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                return {
+                    ok: false,
+                    status: response.status,
+                    message: data.message
+                };
+            }
+
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("nickname", data.user.nickname);
+            setToken(data.token);
+
+            return { ok: true };
+        } catch (err) {
+            return {
+                ok: false,
+                status: 0,
+                message: err.message
+            };
+        }
+    };
+
+
     //Cargar datos del Usuario
     useEffect(() => {
         if (token) {
@@ -424,7 +473,7 @@ function UserProviderWrapper(props) {
     }, [token]);
     
     return (
-        <UserContext.Provider value={{ user, setUser, login, error, setError, errorBackend, signUp, requestPasswordReset, confirmPasswordReset, message, token, getDataLoggedUser, updateNickname, updatePassword }}>
+        <UserContext.Provider value={{ user, setUser, login, loginDemo, error, setError, errorBackend, signUp, requestPasswordReset, confirmPasswordReset, message, token, getDataLoggedUser, updateNickname, updatePassword }}>
             {props.children}
         </UserContext.Provider>
     );

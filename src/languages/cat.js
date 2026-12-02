@@ -129,7 +129,15 @@ const cat = {
 
     Demo: {
         banner: "Compte de demostració: només lectura",
-        noZones: "L'administrador no ha habilitat cap zona per a aquest compte."
+        noZones: "L'administrador no ha habilitat cap zona per a aquest compte.",
+        card_title: "Vols provar MVMood?",
+        card_text: "Entra amb el compte de demostració i explora la comunitat demo.",
+        card_button: "Prova la demo",
+        card_loading: "Entrant a la demo...",
+        card_note: "Contingut fictici. Només lectura per defecte.",
+        card_error: "No s'ha pogut entrar a la demo. Torna-ho a provar.",
+        card_unavailable: "La demo no està disponible en aquest moment.",
+        card_rate_limited: "Massa intents. Espera un minut i torna-ho a provar."
     },
 
     HomePage: {
@@ -143,7 +151,8 @@ const cat = {
     Comunidades: {
         title: "Comunitats",
         instituto: "Institut",
-        daw: "Antics alumnes"
+        daw: "Antics alumnes",
+        demo: "Demo"
     },
 
     CreatePostForm: {

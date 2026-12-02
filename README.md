@@ -1,5 +1,13 @@
 # MVMood — Frontend
 
+> **Demo pública:** [https://mvmood.rbielsam.es/?demo=1](https://mvmood.rbielsam.es/?demo=1)
+>
+> Prueba MVMood con la cuenta de demostración, sin contraseña. Verás una
+> comunidad con contenido ficticio y podrás recorrer el muro, los comentarios,
+> el chat y el perfil en modo solo lectura. No contiene datos reales.
+>
+> También puedes entrar desde el botón **Probar la demo** de la pantalla de acceso.
+
 SPA de **MVMood**, la red social privada del instituto MVM. Está pensada para que alumnado y profesorado del centro puedan conectar entre sí: publicar novedades, comentar, dar «me gusta», hablar por chat y personalizar su perfil.
 
 El acceso está limitado a cuentas con correo `@institutmvm.cat`. Este repositorio contiene únicamente la interfaz; la API está en [`../MVMoodLaravel`](../MVMoodLaravel).

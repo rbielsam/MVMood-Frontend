@@ -18,6 +18,7 @@ export default function AdminWhitelist({ catalogo }) {
     const [errorLocal, setErrorLocal] = useState("");
 
     const nombre = (comunidad) => comunidadesLanguage[comunidad] ?? comunidad;
+    const catalogoWhitelist = catalogo.filter((comunidad) => comunidad !== "demo");
 
     const cargar = async () => {
         const respuesta = await listarWhitelist(page);
@@ -106,7 +107,7 @@ export default function AdminWhitelist({ catalogo }) {
                 <fieldset className="admin-fieldset">
                     <legend>{language.communities}</legend>
                     <div className="admin-checks">
-                        {catalogo.map((comunidad) => (
+                        {catalogoWhitelist.map((comunidad) => (
                             <label key={comunidad} className="admin-check">
                                 <input
                                     type="checkbox"

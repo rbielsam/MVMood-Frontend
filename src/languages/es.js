@@ -129,7 +129,15 @@ const es = {
 
     Demo: {
         banner: "Cuenta de demostración: solo lectura",
-        noZones: "El administrador no ha habilitado ninguna zona para esta cuenta."
+        noZones: "El administrador no ha habilitado ninguna zona para esta cuenta.",
+        card_title: "¿Quieres probar MVMood?",
+        card_text: "Entra con la cuenta de demostración y explora la comunidad demo.",
+        card_button: "Probar la demo",
+        card_loading: "Entrando en la demo...",
+        card_note: "Contenido ficticio. Solo lectura por defecto.",
+        card_error: "No se ha podido entrar en la demo. Inténtalo de nuevo.",
+        card_unavailable: "La demo no está disponible en este momento.",
+        card_rate_limited: "Demasiados intentos. Espera un minuto y vuelve a probar."
     },
 
     HomePage: {
@@ -143,7 +151,8 @@ const es = {
     Comunidades: {
         title: "Comunidades",
         instituto: "Instituto",
-        daw: "Antiguos alumnos"
+        daw: "Antiguos alumnos",
+        demo: "Demo"
     },
 
     CreatePostForm: {

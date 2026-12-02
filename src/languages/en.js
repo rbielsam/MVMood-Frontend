@@ -129,7 +129,15 @@ const en = {
 
     Demo: {
         banner: "Demo account: read only",
-        noZones: "The administrator has not enabled any zone for this account."
+        noZones: "The administrator has not enabled any zone for this account.",
+        card_title: "Want to try MVMood?",
+        card_text: "Sign in with the demo account and explore the demo community.",
+        card_button: "Try the demo",
+        card_loading: "Entering the demo...",
+        card_note: "Fictional content. Read-only by default.",
+        card_error: "We couldn't enter the demo. Please try again.",
+        card_unavailable: "The demo is not available right now.",
+        card_rate_limited: "Too many attempts. Wait a minute and try again."
     },
 
     HomePage: {
@@ -143,7 +151,8 @@ const en = {
     Comunidades: {
         title: "Communities",
         instituto: "Institute",
-        daw: "Alumni"
+        daw: "Alumni",
+        demo: "Demo"
     },
 
     CreatePostForm: {

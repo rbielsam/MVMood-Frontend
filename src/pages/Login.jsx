@@ -7,6 +7,7 @@ import LeftSection from "../components/LeftSection";
 import RightSection from "../components/RightSection";
 import ImgLogo from "../components/ImgLogo";
 import LoginForm from "../components/LoginForm";
+import DemoCard from "../components/DemoCard";
 import Button from '../components/Button';
 import { Link } from "react-router-dom";
 import { useContext } from 'react';
@@ -33,6 +34,7 @@ export default function Login () {
                         {/*<Link className={styles.button} to="/signup">{language.signUp}</Link>*/}
                         <Link to="/signup"><Button>{language.signUp}</Button></Link>
                         <Link className="a" to="/forgotpassword">{language.forgotPassword}</Link>
+                        <DemoCard />
                     </RightSection>
                 </DivContainer>
                 <Footer />

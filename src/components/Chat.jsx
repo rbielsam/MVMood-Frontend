@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useContext } from 'react';
 import echo from '../lib/echo';
 import { LanguageContext } from '../contexts/language.context';
+import { puedeEscribir } from '../utils/permisos';
 import "../indexChat.css";
 
 
@@ -11,7 +12,7 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
     const { lang } = useContext(LanguageContext);
     const language = lang.Chat;
     const errorLanguage = lang.errorChat;
-    const esDemo = currentUser?.rol === 'demo';
+    const soloLectura = !puedeEscribir(currentUser);
 
     const [mensajes, setMensajes] = useState([]);
     const [nuevoMensaje, setNuevoMensaje] = useState("");
@@ -157,7 +158,7 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
                 <div ref={scrollRef} />
             </div>
 
-            {esDemo ? (
+            {soloLectura ? (
                 <p className="chat-demo-notice">{language.demoNoWrite}</p>
             ) : (
                 <form onSubmit={handleSend} className="chatbox-input">

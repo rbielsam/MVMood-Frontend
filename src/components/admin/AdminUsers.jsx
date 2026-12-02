@@ -181,7 +181,7 @@ export default function AdminUsers({ catalogo }) {
                         </div>
 
                         <div className="form-actions">
-                            {usuario.rol !== "admin" && (
+                            {usuario.rol === "user" && (
                                 <Button onClick={() => setEditando(usuario)}>{language.communities}</Button>
                             )}
 

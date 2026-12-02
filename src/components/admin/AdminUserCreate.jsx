@@ -24,6 +24,12 @@ export default function AdminUserCreate({ catalogo, onCreated, onCancel }) {
     const nombre = (comunidad) => comunidadesLanguage[comunidad] ?? comunidad;
     const nombreZona = (zona) => language[`zona_${zona}`] ?? zona;
 
+    const cambiarRol = (nuevoRol) => {
+        setErrorLocal("");
+        setRol(nuevoRol);
+        setComunidades(nuevoRol === "demo" ? ["demo"] : []);
+    };
+
     const toggle = (comunidad) => {
         setErrorLocal("");
         setComunidades((prev) => (
@@ -127,7 +133,7 @@ export default function AdminUserCreate({ catalogo, onCreated, onCancel }) {
                                 type="radio"
                                 name="tipo-cuenta"
                                 checked={rol === "user"}
-                                onChange={() => setRol("user")}
+                                onChange={() => cambiarRol("user")}
                             />
                             <span>{language.type_user}</span>
                         </label>
@@ -136,7 +142,7 @@ export default function AdminUserCreate({ catalogo, onCreated, onCancel }) {
                                 type="radio"
                                 name="tipo-cuenta"
                                 checked={rol === "demo"}
-                                onChange={() => setRol("demo")}
+                                onChange={() => cambiarRol("demo")}
                             />
                             <span>{language.type_demo}</span>
                         </label>
@@ -177,12 +183,13 @@ export default function AdminUserCreate({ catalogo, onCreated, onCancel }) {
                 <fieldset className="admin-fieldset">
                     <legend>{language.communities}</legend>
                     <div className="admin-checks">
-                        {catalogo.map((comunidad) => (
+                        {(rol === "demo" ? ["demo"] : catalogo).map((comunidad) => (
                             <label key={comunidad} className="admin-check">
                                 <input
                                     type="checkbox"
                                     checked={comunidades.includes(comunidad)}
                                     onChange={() => toggle(comunidad)}
+                                    disabled={rol === "demo"}
                                 />
                                 <span>{nombre(comunidad)}</span>
                             </label>
