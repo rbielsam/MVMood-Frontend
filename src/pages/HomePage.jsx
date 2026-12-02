@@ -14,6 +14,7 @@ import { useComments } from "../hooks/useComments";
 import HeaderLogged from "../components/HeaderLogged";
 import CommunityTabs from "../components/CommunityTabs";
 import { ComunidadContext } from "../contexts/comunidad.context";
+import { puedeEscribir } from "../utils/permisos";
 
 
 export default function HomePage() {
@@ -66,9 +67,11 @@ export default function HomePage() {
             {postFeedback && <p className="message">{postFeedback}</p>}
             {error && (<p className="error">{error}</p>)}
 
-            <Button className={showCreatePost ? "buttonCancel" : ""} onClick={toggleCreatePost}>
-                {showCreatePost ? `${language.cancel}` : `${language.create_post}`}
-            </Button>
+            {puedeEscribir(user) && (
+                <Button className={showCreatePost ? "buttonCancel" : ""} onClick={toggleCreatePost}>
+                    {showCreatePost ? `${language.cancel}` : `${language.create_post}`}
+                </Button>
+            )}
 
             {showCreatePost && (
                 user?.rol === "admin" ? (

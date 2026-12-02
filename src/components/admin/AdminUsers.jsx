@@ -5,6 +5,7 @@ import { UserContext } from "../../contexts/user.context";
 import { useAdmin } from "../../hooks/useAdmin";
 import AdminCommunities from "./AdminCommunities";
 import AdminUserCreate from "./AdminUserCreate";
+import AdminPermisos from "./AdminPermisos";
 
 const FILTROS_INICIALES = { buscar: "", comunidad: "", baneado: "" };
 
@@ -26,6 +27,7 @@ export default function AdminUsers({ catalogo }) {
     const [filtros, setFiltros] = useState(FILTROS_INICIALES);
     const [page, setPage] = useState(1);
     const [editando, setEditando] = useState(null);
+    const [permisosDe, setPermisosDe] = useState(null);
     const [mostrarAlta, setMostrarAlta] = useState(false);
     const [avisoLocal, setAvisoLocal] = useState("");
 
@@ -183,6 +185,10 @@ export default function AdminUsers({ catalogo }) {
                                 <Button onClick={() => setEditando(usuario)}>{language.communities}</Button>
                             )}
 
+                            {usuario.rol === "demo" && (
+                                <Button onClick={() => setPermisosDe(usuario)}>{language.permissions}</Button>
+                            )}
+
                             {usuario.id !== user?.id && (
                                 <>
                                     <Button
@@ -232,6 +238,17 @@ export default function AdminUsers({ catalogo }) {
                     onClose={() => setEditando(null)}
                     onSaved={(respuesta) => {
                         setAvisoLocal(`${language.ok_communities} ${respuesta.chats_eliminados ?? 0}`);
+                        cargar();
+                    }}
+                />
+            )}
+
+            {permisosDe && (
+                <AdminPermisos
+                    usuario={permisosDe}
+                    onClose={() => setPermisosDe(null)}
+                    onSaved={() => {
+                        setAvisoLocal(language.ok_permissions);
                         cargar();
                     }}
                 />

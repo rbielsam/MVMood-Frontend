@@ -110,7 +110,26 @@ const en = {
         comments: "comments",
         show_comments: "Show comments",
         hide_comments: "Hide comments",
-        no_comments: "No comments yet."
+        no_comments: "No comments yet.",
+        account_type: "Account type",
+        type_user: "Regular user",
+        type_demo: "Demo account",
+        demo_hint: "The demo account can read the checked zones. Writing is off by default and it can never use the chat.",
+        permissions: "Permissions",
+        permissions_of: "Permissions of",
+        writing: "Allow writing",
+        zones: "Visible zones",
+        zona_muro: "Wall",
+        zona_comentarios: "Comments",
+        zona_chat: "Chat",
+        zona_perfil: "Profile",
+        zona_notificaciones: "Notifications",
+        ok_permissions: "Permissions updated"
+    },
+
+    Demo: {
+        banner: "Demo account: read only",
+        noZones: "The administrator has not enabled any zone for this account."
     },
 
     HomePage: {
@@ -186,7 +205,8 @@ const en = {
 
     Chat: {
         back: "back",
-        send: "send"
+        send: "send",
+        demoNoWrite: "The demo account cannot send messages."
     },
 
     ConversacionesChat: {

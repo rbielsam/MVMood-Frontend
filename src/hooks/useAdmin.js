@@ -107,6 +107,19 @@ export function useAdmin() {
         return data;
     };
 
+    const actualizarPermisos = async (id, permisos) => {
+        const data = await peticion(`/api/admin/usuarios/${id}/permisos`, {
+            method: "PUT",
+            body: permisos
+        });
+
+        if (!data.error) {
+            setMessage(language.ok_permissions);
+        }
+
+        return data;
+    };
+
     const cambiarBaneo = async (id, baneado) => {
         const data = await peticion(`/api/admin/usuarios/${id}/baneo`, {
             method: "PUT",
@@ -196,6 +209,7 @@ export function useAdmin() {
         crearUsuario,
         chatsAfectados,
         actualizarComunidades,
+        actualizarPermisos,
         cambiarBaneo,
         eliminarUsuario,
         listarWhitelist,

@@ -110,7 +110,26 @@ const es = {
         comments: "comentarios",
         show_comments: "Ver comentarios",
         hide_comments: "Ocultar comentarios",
-        no_comments: "No hay comentarios."
+        no_comments: "No hay comentarios.",
+        account_type: "Tipo de cuenta",
+        type_user: "Usuario normal",
+        type_demo: "Cuenta de demostración",
+        demo_hint: "La cuenta demo puede leer las zonas marcadas. La escritura está desactivada por defecto y nunca puede usar el chat.",
+        permissions: "Permisos",
+        permissions_of: "Permisos de",
+        writing: "Permitir escritura",
+        zones: "Zonas visibles",
+        zona_muro: "Muro",
+        zona_comentarios: "Comentarios",
+        zona_chat: "Chat",
+        zona_perfil: "Perfil",
+        zona_notificaciones: "Notificaciones",
+        ok_permissions: "Permisos actualizados"
+    },
+
+    Demo: {
+        banner: "Cuenta de demostración: solo lectura",
+        noZones: "El administrador no ha habilitado ninguna zona para esta cuenta."
     },
 
     HomePage: {
@@ -185,7 +204,8 @@ const es = {
 
     Chat: {
         back: "Volver",
-        send: "Enviar"
+        send: "Enviar",
+        demoNoWrite: "La cuenta de demostración no puede enviar mensajes."
     },
 
     ConversacionesChat: {

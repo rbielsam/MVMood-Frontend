@@ -110,7 +110,26 @@ const cat = {
         comments: "comentaris",
         show_comments: "Veure comentaris",
         hide_comments: "Amagar comentaris",
-        no_comments: "No hi ha comentaris."
+        no_comments: "No hi ha comentaris.",
+        account_type: "Tipus de compte",
+        type_user: "Usuari normal",
+        type_demo: "Compte de demostració",
+        demo_hint: "El compte demo pot llegir les zones marcades. L'escriptura està desactivada per defecte i mai pot fer servir el xat.",
+        permissions: "Permisos",
+        permissions_of: "Permisos de",
+        writing: "Permetre escriptura",
+        zones: "Zones visibles",
+        zona_muro: "Mur",
+        zona_comentarios: "Comentaris",
+        zona_chat: "Xat",
+        zona_perfil: "Perfil",
+        zona_notificaciones: "Notificacions",
+        ok_permissions: "Permisos actualitzats"
+    },
+
+    Demo: {
+        banner: "Compte de demostració: només lectura",
+        noZones: "L'administrador no ha habilitat cap zona per a aquest compte."
     },
 
     HomePage: {
@@ -185,7 +204,8 @@ const cat = {
 
     Chat: {
         back: "Enrere",
-        send: "Envia"
+        send: "Envia",
+        demoNoWrite: "El compte de demostració no pot enviar missatges."
     },
 
     ConversacionesChat: {

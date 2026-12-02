@@ -7,6 +7,7 @@ import { UserContext } from "../contexts/user.context";
 import defaultAvatar from "../assets/icons/default-avatar.svg";
 import AttachIcon from './AttachIcon';
 import { Link } from "react-router-dom";
+import { puedeEscribir, puedeVerZona } from '../utils/permisos';
 
 
 export default function Post({ post, updated, deleted, del, update, publicaciones, like, getComments, createComment, deleteComment }) {
@@ -15,6 +16,8 @@ export default function Post({ post, updated, deleted, del, update, publicacione
     const {translations, lang, setLang} = useContext(LanguageContext);
     const {user, error} = useContext(UserContext);
     const language = lang.Post;
+    const escribir = puedeEscribir(user);
+    const verComentarios = puedeVerZona(user, "comentarios");
 
     const [editPost, setEditPost] = useState(false);
     const [editPostContent, setEditPostContent] = useState(post.contenido);
@@ -191,7 +194,7 @@ export default function Post({ post, updated, deleted, del, update, publicacione
             {showComments && (
                 <div className="comment-section">
 
-                    {user?.rol !== 'admin' && (
+                    {user?.rol !== 'admin' && escribir && (
                         <form onSubmit={handleComments}>
 
                             <textarea placeholder={language.type_message}
@@ -219,7 +222,7 @@ export default function Post({ post, updated, deleted, del, update, publicacione
                                             className={styles.postProfileImg} />
                                         </Link>
                                         <p>{comment.user?.nickname}</p>
-                                        {(user?.rol === 'admin' || String(comment.user_id) === String(user?.id)) && (
+                                        {(user?.rol === 'admin' || String(comment.user_id) === String(user?.id)) && escribir && (
                                             <button
                                                 type="button"
                                                 className="comment-delete"
@@ -240,15 +243,20 @@ export default function Post({ post, updated, deleted, del, update, publicacione
 
             <div className="post-actions">
                 {/* Botón like */}
-                <button className='like-btn' onClick={handleLike} title={language.likes}>
-                    ❤️ {post.likes_count || 0}
-                </button>
+                {escribir && (
+                    <button className='like-btn' onClick={handleLike} title={language.likes}>
+                        ❤️ {post.likes_count || 0}
+                    </button>
+                )}
 
                 {/* Botón comentarios */}
-                <button className="comment-btn" onClick={showCommentsMenu} title={language.comment}>                    
-                    💬 {post.comentarios_count || 0}
-                </button>
+                {verComentarios && (
+                    <button className="comment-btn" onClick={showCommentsMenu} title={language.comment}>                    
+                        💬 {post.comentarios_count || 0}
+                    </button>
+                )}
                 
+                {escribir && (
                 <div className="menu-container" style={{ position: 'relative' }}>
                     <button
                         className="menu-btn"
@@ -294,6 +302,7 @@ export default function Post({ post, updated, deleted, del, update, publicacione
                     </div>
                 )}    
                 </div>
+                )}
             </div>
         </>
     );

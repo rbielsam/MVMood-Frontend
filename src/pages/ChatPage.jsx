@@ -72,11 +72,13 @@ export default function ChatPage() {
 
             <div className={`chat-page${chatSeleccionado ? ' chat-page--open' : ''}`}>
                 <div className="chat-left-column">
-                    <div className="chat-left-users">
-                        <ChatUserList
-                            onSelectUser={startChatWithUser}
-                        />
-                    </div>
+                    {currentUser?.rol !== 'demo' && (
+                        <div className="chat-left-users">
+                            <ChatUserList
+                                onSelectUser={startChatWithUser}
+                            />
+                        </div>
+                    )}
 
                     <div className="chat-left-chats">
                         <ChatConversaciones

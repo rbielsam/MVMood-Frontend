@@ -8,6 +8,7 @@ import TermConditions from '../components/TermConditions';
 import { LanguageContext } from '../contexts/language.context';
 import { UserContext } from '../contexts/user.context';
 import defaultAvatar from "../assets/icons/default-avatar.svg";
+import { puedeEscribir } from "../utils/permisos";
 
 
 export default function ProfilePage() {
@@ -28,6 +29,8 @@ export default function ProfilePage() {
     const [passwordMessage, setPasswordMessage] = useState('');
     const [passwordError, setPasswordError] = useState('');
     const [uploadingPic, setUploadingPic] = useState(false);
+    const esDemo = user?.rol === "demo";
+    const escribir = puedeEscribir(user);
 
     useEffect(() => {
         setNickname(user.nickname);
@@ -144,16 +147,20 @@ export default function ProfilePage() {
                                 <div className="profile-picture-container">
                                     <img className="profile-picture" src={user.foto_perfil ? (user.foto_perfil.startsWith('http') ? user.foto_perfil : `${API_URL}/storage/${user.foto_perfil}`) : defaultAvatar} alt="Foto de perfil" />
                                     <div className="profile-picture-overlay">
-                                        <label htmlFor="profile-pic-input" className="change-photo-btn">
-                                            <span>📷</span>
-                                        </label>
-                                        <input
-                                            id="profile-pic-input"
-                                            type="file" 
-                                            accept="image/*" 
-                                            onChange={handleProfilePicChange}
-                                            style={{ display: 'none' }}
-                                        />
+                                        {escribir && (
+                                            <>
+                                                <label htmlFor="profile-pic-input" className="change-photo-btn">
+                                                    <span>📷</span>
+                                                </label>
+                                                <input
+                                                    id="profile-pic-input"
+                                                    type="file" 
+                                                    accept="image/*" 
+                                                    onChange={handleProfilePicChange}
+                                                    style={{ display: 'none' }}
+                                                />
+                                            </>
+                                        )}
                                     </div>
                                     {uploadingPic && <span style={{ position: 'absolute', bottom: '-22px', left: 0, right: 0, textAlign: 'center', fontSize: '0.8rem', color: '#555' }}>Subiendo…</span>}
                                 </div>
@@ -164,9 +171,11 @@ export default function ProfilePage() {
                                     {!isEditingNickname ? (
                                         <div className="nickname-display">
                                             <span className="nickname-text">{nickname}</span>
-                                            <button onClick={() => setIsEditingNickname(true)} className="edit-nickname-btn">
-                                                ✏️ Edit
-                                            </button>
+                                            {escribir && (
+                                                <button onClick={() => setIsEditingNickname(true)} className="edit-nickname-btn">
+                                                    ✏️ Edit
+                                                </button>
+                                            )}
                                         </div>
                                     ) : (
                                         <form onSubmit={handleNicknameChange} className="nickname-edit-form">
@@ -193,13 +202,17 @@ export default function ProfilePage() {
                     </div>
 
                     <div className="settings-section">
-                        <button className="settings-button" onClick={() => setShowPasswordForm((prev) => !prev)}>
-                            {language.change_password}
-                        </button>
+                        {!esDemo && (
+                            <button className="settings-button" onClick={() => setShowPasswordForm((prev) => !prev)}>
+                                {language.change_password}
+                            </button>
+                        )}
 
                         <button className="settings-button" onClick={() => setShowTerms(true)}>{language.terms_conditions}</button>
                         <button className="settings-button" onClick={() => setShowHelp(true)}>Para borrar o añadir otra cosa</button>
-                        <button className="settings-button delete" onClick={deleteAccount}>{language.delete_account}</button>
+                        {!esDemo && (
+                            <button className="settings-button delete" onClick={deleteAccount}>{language.delete_account}</button>
+                        )}
                     </div>
 
                     {showPasswordForm && (

@@ -11,6 +11,7 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
     const { lang } = useContext(LanguageContext);
     const language = lang.Chat;
     const errorLanguage = lang.errorChat;
+    const esDemo = currentUser?.rol === 'demo';
 
     const [mensajes, setMensajes] = useState([]);
     const [nuevoMensaje, setNuevoMensaje] = useState("");
@@ -156,15 +157,19 @@ export default function Chat({ selectedChat, onBack, currentUser, onChatCreated,
                 <div ref={scrollRef} />
             </div>
 
-            <form onSubmit={handleSend} className="chatbox-input">
-                <input
-                    value={nuevoMensaje}
-                    onChange={(e) => setNuevoMensaje(e.target.value)}
-                    disabled={cargando}
-                    aria-label={language.send}
-                />
-                <button type="submit" disabled={cargando}>{language.send}</button>
-            </form>
+            {esDemo ? (
+                <p className="chat-demo-notice">{language.demoNoWrite}</p>
+            ) : (
+                <form onSubmit={handleSend} className="chatbox-input">
+                    <input
+                        value={nuevoMensaje}
+                        onChange={(e) => setNuevoMensaje(e.target.value)}
+                        disabled={cargando}
+                        aria-label={language.send}
+                    />
+                    <button type="submit" disabled={cargando}>{language.send}</button>
+                </form>
+            )}
 
             {errorEnvio && <p className="error">{errorEnvio}</p>}
 

@@ -13,6 +13,7 @@ import ProfilePage from './pages/ProfilePage';
 import NotificationsPage from './pages/NotificationsPage';
 import ChatPage from './pages/ChatPage';
 import AdminPage from './pages/AdminPage';
+import ZonaProtegida from './components/utils/ZonaProtegida';
 
 
 function App() {
@@ -29,10 +30,10 @@ function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route element={<ProtectedLayout />}>
-            <Route path="/home" element={<HomePage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/notifications" element={<NotificationsPage />} />
-            <Route path="/chat" element={<ChatPage />} />
+            <Route path="/home" element={<ZonaProtegida zona="muro"><HomePage /></ZonaProtegida>} />
+            <Route path="/profile" element={<ZonaProtegida zona="perfil"><ProfilePage /></ZonaProtegida>} />
+            <Route path="/notifications" element={<ZonaProtegida zona="notificaciones"><NotificationsPage /></ZonaProtegida>} />
+            <Route path="/chat" element={<ZonaProtegida zona="chat"><ChatPage /></ZonaProtegida>} />
             <Route path="/admin" element={<AdminPage />} />
           </Route>
         </Route>

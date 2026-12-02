@@ -2015,3 +2015,26 @@ h2 { color: #333; margin-top: 20px; margin-bottom: 30px; padding-left: 15px; fon
         padding: 14px;
     }
 }
+
+.demo-banner {
+    margin: 0;
+    padding: 8px 16px;
+    background: #fff4d6;
+    color: #6b4b00;
+    border-bottom: 1px solid #f0d78c;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.dark .demo-banner {
+    background: #3a2f12;
+    color: #f4d58a;
+    border-bottom-color: #5a4a20;
+}
+
+@media (max-width: 480px) {
+    .demo-banner {
+        font-size: 0.82rem;
+        padding: 6px 12px;
+    }
+}

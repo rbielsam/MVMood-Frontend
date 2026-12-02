@@ -27,7 +27,8 @@ function UserProviderWrapper(props) {
         repeatPassword: "",
         nickname: "",
         rol: "",
-        comunidades: []
+        comunidades: [],
+        permisos: { escritura: false, zonas: [] }
     });
     
     const [error, setError] = useState("");
@@ -310,7 +311,8 @@ function UserProviderWrapper(props) {
                 email: data.email,
                 foto_perfil: data.foto_perfil,
                 rol: data.rol,
-                comunidades: data.comunidades ?? []
+                comunidades: data.comunidades ?? [],
+                permisos: data.permisos ?? { escritura: false, zonas: [] }
             });
 
             setError("");
