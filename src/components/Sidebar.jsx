@@ -1,6 +1,7 @@
 import '../indexLogged.css';
 import { useContext } from 'react';
 import { LanguageContext } from '../contexts/language.context';
+import { UserContext } from '../contexts/user.context';
 import { ChatNotificationsContext } from '../contexts/chatNotifications.context';
 import UnreadBadge from './UnreadBadge';
 import { Link } from "react-router-dom";
@@ -12,6 +13,7 @@ export default function Sidebar({ isOpen = false, onClose }) {
     //const language = lang.content.Sidebar;
     const language = lang.Sidebar;
     const { totalUnread } = useContext(ChatNotificationsContext);
+    const { user } = useContext(UserContext);
 
     const logOut = () => {
         localStorage.removeItem("token");
@@ -35,6 +37,10 @@ export default function Sidebar({ isOpen = false, onClose }) {
                 <span>{language.chat}</span>
                 {totalUnread > 0 && <UnreadBadge count={totalUnread} />}
             </Link>
+
+            {user?.rol === "admin" && (
+                <Link to="/admin" onClick={handleNavigate}>{language.admin}</Link>
+            )}
 
             <div className="logout">
                 <a onClick={logOut} href="/">{language.logout}</a>
