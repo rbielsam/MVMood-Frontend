@@ -24,7 +24,7 @@ export default function ProfilePage() {
     const [isEditingNickname, setIsEditingNickname] = useState(false);
     const [showPasswordForm, setShowPasswordForm] = useState(false);
     const [showTerms, setShowTerms] = useState(false);
-    const [showHelp, setShowHelp] = useState(false);
+    const [showAbout, setShowAbout] = useState(false);
     const [passwords, setPasswords] = useState({ current: '', next: '', confirm: '' });
     const [passwordMessage, setPasswordMessage] = useState('');
     const [passwordError, setPasswordError] = useState('');
@@ -209,7 +209,7 @@ export default function ProfilePage() {
                         )}
 
                         <button className="settings-button" onClick={() => setShowTerms(true)}>{language.terms_conditions}</button>
-                        <button className="settings-button" onClick={() => setShowHelp(true)}>Para borrar o añadir otra cosa</button>
+                        <button className="settings-button" onClick={() => setShowAbout(true)}>{language.about}</button>
                         {!esDemo && (
                             <button className="settings-button delete" onClick={deleteAccount}>{language.delete_account}</button>
                         )}
@@ -280,26 +280,20 @@ export default function ProfilePage() {
                         </div>
                     )}
 
-                    {showHelp && (
-                        <div className="modal-overlay" onClick={() => setShowHelp(false)}>
+                    {showAbout && (
+                        <div className="modal-overlay" onClick={() => setShowAbout(false)}>
                             <div className="modal-card modal-card--wide" onClick={(event) => event.stopPropagation()}>
                                 <div className="modal-header">
-                                    <h3>Si teneis alguna sugerencia se puede poner si no se borra</h3>
-                                    <button type="button" className="modal-close" onClick={() => setShowHelp(false)}>
+                                    <h3>{language.about_title}</h3>
+                                    <button type="button" className="modal-close" onClick={() => setShowAbout(false)}>
                                         ×
                                     </button>
                                 </div>
                                 <div className="help-content">
-                                    <h4>Ayuda y soporte de MVMood</h4>
-                                    <p>Estamos aquí para resolver tus dudas, ayudarte con tu cuenta y acompañarte en el uso diario de la plataforma.</p>
-                                    <ul>
-                                        <li><strong>¿Problemas para iniciar sesión?</strong> Comprueba tu correo institucional y contraseña.</li>
-                                        <li><strong>Cambio de contraseña:</strong> Usa el botón “Cambiar contraseña” para renovar tu acceso de forma segura.</li>
-                                        <li><strong>Publicaciones y mensajes:</strong> Mantén siempre el respeto y evita compartir datos personales.</li>
-                                    </ul>
-                                    <p>Si necesitas ayuda personalizada, contacta con:</p>
-                                    <p><strong>Email:</strong> contacto@tu-dominio.com</p>
-                                    <p>También puedes enviar tus preguntas desde dentro de la plataforma y te responderemos lo antes posible.</p>
+                                    <p>{language.about_p1}</p>
+                                    <p>{language.about_p2}</p>
+                                    <p>{language.about_p3}</p>
+                                    <p><strong>{language.about_credits}</strong></p>
                                 </div>
                             </div>
                         </div>
