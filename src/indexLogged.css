@@ -413,6 +413,16 @@ h2 { color: #333; margin-top: 20px; margin-bottom: 30px; padding-left: 15px; fon
     margin-bottom: 10px;
 }
 
+.dark .help-content h4 {
+    color: #f0f3fa;
+}
+
+.dark .help-content p,
+.dark .help-content ul,
+.dark .help-content li {
+    color: #d7dce8;
+}
+
 .modal-overlay {
     position: fixed;
     inset: 0;
