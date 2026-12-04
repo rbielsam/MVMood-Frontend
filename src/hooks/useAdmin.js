@@ -200,6 +200,20 @@ export function useAdmin() {
         return peticion(`/api/publicaciones/${uuid}/comentarios`);
     };
 
+    const cargarConfiguracion = () => {
+        return peticion("/api/admin/configuracion");
+    };
+
+    const guardarConfiguracion = async (datos) => {
+        const data = await peticion("/api/admin/configuracion", { method: "PUT", body: datos });
+
+        if (!data.error) {
+            setMessage(language.ok_snow);
+        }
+
+        return data;
+    };
+
     return {
         error,
         message,
@@ -218,6 +232,8 @@ export function useAdmin() {
         borrarPublicacion,
         borrarComentario,
         cargarPublicaciones,
-        cargarComentarios
+        cargarComentarios,
+        cargarConfiguracion,
+        guardarConfiguracion
     };
 }

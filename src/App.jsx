@@ -14,12 +14,14 @@ import NotificationsPage from './pages/NotificationsPage';
 import ChatPage from './pages/ChatPage';
 import AdminPage from './pages/AdminPage';
 import ZonaProtegida from './components/utils/ZonaProtegida';
+import SnowEffect from './components/SnowEffect';
 
 
 function App() {
 
   return (
     <>
+      <SnowEffect />
       <Routes>
         <Route element={<PublicRoute />}>
           <Route path="/" element={<Login />} />

@@ -6,6 +6,7 @@ import { UserContext } from "../contexts/user.context";
 import AdminUsers from "../components/admin/AdminUsers";
 import AdminWhitelist from "../components/admin/AdminWhitelist";
 import AdminModeration from "../components/admin/AdminModeration";
+import AdminAppearance from "../components/admin/AdminAppearance";
 
 export default function AdminPage() {
 
@@ -27,7 +28,8 @@ export default function AdminPage() {
     const secciones = [
         { clave: "usuarios", texto: language.users },
         { clave: "whitelist", texto: language.whitelist },
-        { clave: "moderacion", texto: language.moderation }
+        { clave: "moderacion", texto: language.moderation },
+        { clave: "apariencia", texto: language.appearance }
     ];
 
     return (
@@ -51,6 +53,7 @@ export default function AdminPage() {
             {seccion === "usuarios" && <AdminUsers catalogo={user.comunidades ?? []} />}
             {seccion === "whitelist" && <AdminWhitelist catalogo={user.comunidades ?? []} />}
             {seccion === "moderacion" && <AdminModeration catalogo={user.comunidades ?? []} />}
+            {seccion === "apariencia" && <AdminAppearance />}
         </div>
     );
 }
