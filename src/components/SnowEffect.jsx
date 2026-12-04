@@ -37,6 +37,7 @@ export default function SnowEffect() {
         const cargar = async () => {
             try {
                 const response = await fetch(`${API_URL}/api/configuracion`, {
+                    cache: "no-store",
                     headers: {
                         "Accept": "application/json"
                     }
